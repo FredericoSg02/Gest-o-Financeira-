@@ -1,0 +1,95 @@
+/* Fonte padrão deve vir antes de qualquer outra regra */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variáveis CSS customizadas para tema quente */
+:root {
+  --color-warm-50: #FFFAF6;
+  --color-warm-100: #FFF8F3;
+  --color-warm-200: #FFEFE3;
+  --color-warm-300: #FFD8C8;
+  --color-warm-800: #BF360C;
+  --color-warm-900: #3E2723;
+  --color-primary: #FF8A65;
+  --color-primary-light: #FFAB91;
+  --shadow-warm: 0 4px 14px 0 rgba(255, 138, 101, 0.15);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base global guiada pelo Tailwind com cores quentes */
+@layer base {
+  html { 
+    @apply font-sans text-warm-900 antialiased;
+    scroll-behavior: smooth;
+  }
+  
+  body { 
+    @apply bg-warm-50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  a { 
+    @apply font-medium no-underline;
+    transition: var(--transition-smooth);
+  }
+  
+  * {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Customização de scrollbar para navegadores Webkit */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-warm-100;
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-light;
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+}
+
+/* Animações suaves personalizadas */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Classes utilitárias customizadas */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-primary-gradient text-white rounded-full font-semibold shadow-warm hover:shadow-warm-lg hover:scale-105;
+    transition: var(--transition-smooth);
+  }
+  
+  .card-warm {
+    @apply bg-white/80 backdrop-blur-sm border border-warm-300/30 rounded-4xl p-8 shadow-warm hover:shadow-warm-lg;
+    transition: var(--transition-smooth);
+  }
+  
+  .input-warm {
+    @apply w-full px-5 py-4 border-2 border-warm-300/30 rounded-2xl focus:border-primary focus:outline-none;
+    transition: var(--transition-smooth);
+  }
+}

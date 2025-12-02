@@ -1,0 +1,149 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-50 p-6">
+  <div class="w-full max-w-md">
+    <!-- Card Principal -->
+    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Header com gradiente -->
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg">
+          <span class="text-5xl">✨</span>
+        </div>
+        <h1 class="text-3xl font-bold text-white mb-2">Crie sua conta</h1>
+        <p class="text-blue-100">Comece a organizar suas finanças</p>
+      </div>
+
+      <!-- Formulário -->
+      <form class="p-8 space-y-6" (ngSubmit)="onSubmit()" autocomplete="off">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Nome completo</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="text-gray-400 text-xl">👤</span>
+            </div>
+            <input 
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none transition-all text-lg" 
+              type="text" 
+              placeholder="Seu nome" 
+              [(ngModel)]="nome" 
+              name="nome" 
+              required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">E-mail</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="text-gray-400 text-xl">📧</span>
+            </div>
+            <input 
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none transition-all text-lg" 
+              type="email" 
+              placeholder="seu@email.com" 
+              [(ngModel)]="email" 
+              name="email" 
+              required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">CPF</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="text-gray-400 text-xl">🪪</span>
+            </div>
+            <input 
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none transition-all text-lg" 
+              type="text" 
+              placeholder="000.000.000-00" 
+              [(ngModel)]="cpf" 
+              name="cpf" 
+              required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Senha</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="text-gray-400 text-xl">🔒</span>
+            </div>
+            <input 
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none transition-all text-lg" 
+              type="password" 
+              placeholder="Mínimo 6 caracteres" 
+              [(ngModel)]="senha" 
+              name="senha" 
+              required>
+          </div>
+          <p class="text-xs text-gray-500 mt-2 ml-1">💡 Use letras e números para maior segurança</p>
+        </div>
+
+        <button 
+          class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-800 transition-all transform hover:-translate-y-0.5" 
+          type="submit" 
+          [disabled]="loading">
+          <span *ngIf="!loading">Criar conta grátis</span>
+          <span *ngIf="loading" class="flex items-center justify-center gap-2">
+            <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Cadastrando...
+          </span>
+        </button>
+
+        <div *ngIf="error" class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">⚠️</span>
+            <span class="text-red-700 font-medium">{{ error }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="success" class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">✓</span>
+            <span class="text-green-700 font-medium">Conta criada com sucesso! Redirecionando...</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-center text-gray-500">
+          Ao criar sua conta, você concorda com nossos 
+          <a href="#" class="text-blue-600 hover:underline">Termos de Uso</a>
+        </p>
+
+        <!-- Divisor -->
+        <div class="relative my-8">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-200"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-4 bg-white text-gray-500 font-medium">Já tem conta?</span>
+          </div>
+        </div>
+
+        <!-- Link para Login -->
+        <button 
+          class="w-full bg-gray-50 text-gray-700 py-4 rounded-xl font-semibold border-2 border-gray-200 hover:bg-gray-100 hover:border-gray-300 transition-all" 
+          type="button" 
+          (click)="router.navigate(['/login'])">
+          Fazer login
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-6 text-sm text-gray-500">
+      <div class="flex items-center justify-center gap-4">
+        <span class="flex items-center gap-1">
+          <span class="text-green-500">✓</span>
+          <span>100% Grátis</span>
+        </span>
+        <span class="text-gray-300">•</span>
+        <span class="flex items-center gap-1">
+          <span class="text-blue-500">🔒</span>
+          <span>Dados protegidos</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
